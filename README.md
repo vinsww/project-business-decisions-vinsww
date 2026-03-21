@@ -1,10 +1,75 @@
-[![Run Notebook](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml/badge.svg)](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+# Titanic Survival Prediction
 
-## Project Example
+This project builds a machine learning model to predict passenger survival on the Titanic using the Kaggle *Titanic: Machine Learning from Disaster* dataset.
 
-The notebook project.ipynb contains an example project by [Annica Gehlen](https://github.com/amageh) from the 2019 iteration of the [OSE data science](https://github.com/OpenSourceEconomics/ose-course-data-science) class at Bonn University. It replicates the results from the following paper:
+## Objective
+The goal is to develop a predictive model that estimates whether a passenger survived based on features such as gender, age, ticket class, and family relationships. In addition to prediction, this project aims to understand which factors were most associated with survival.
 
-* Lindo, J. M., Sanders, N. J., & Oreopoulos, P. (2010). [Ability, Gender, and Performance Standards: Evidence from Academic Probation](https://www.aeaweb.org/articles?id=10.1257/app.2.2.95). *American Economic Journal: Applied Economics*, 2(2), 95-117.
+---
 
-Lindo et al. (2010) examine the effects of academic probation on student outcomes using a regression discontinuity design. The analysis is based on data from a large Canadian university and evaluates whether academic probation is successful in improving the performance of low scoring students. Consistent with a model of performance standards, the authors find that being placed on probation in the first year of university induces some students to drop out of school while it improves the grades of students who continue their studies. In a more general sense, academic probation can offer insights into how agents respond to negative incentives and the threat of punishment in a real-world context.
+## Dataset
+- Source: Kaggle Titanic Competition  
+- Training data includes passenger features and survival labels  
+- Test data is used to generate predictions for submission  
+
+Key variables:
+- **Demographics:** Age, Sex  
+- **Socioeconomic:** Pclass, Fare  
+- **Family:** SibSp, Parch  
+- **Categorical:** Embarked  
+
+---
+
+## Methodology
+
+### 1. Data Preprocessing
+- Handled missing values (Age, Fare, Embarked)
+- Dropped high-missing features (Cabin)
+- Encoded categorical variables (Sex, Embarked)
+
+### 2. Feature Engineering
+- **FamilySize** = SibSp + Parch + 1  
+- **IsAlone** = indicator for solo travelers  
+- **AgeGroup** = binned age categories  
+- **LogFare** = transformed fare for skewness  
+
+### 3. Model Selection
+Multiple models were trained and compared:
+- Logistic Regression  
+- Decision Tree  
+- Random Forest  
+- AdaBoost  
+- K-Nearest Neighbors (KNN)  
+- Gradient Boosting  
+- Neural Networks  
+
+The final model was selected based on validation performance and overall consideration.
+
+---
+
+## Results
+- **Kaggle Score:** 0.78229  
+- The model captures key survival patterns such as the strong influence of gender and passenger class.
+
+---
+
+## Limitations
+- Small dataset with missing values may introduce bias  
+- Some useful features (e.g., titles from names) were not fully utilized  
+- Model focuses on prediction rather than causal inference  
+
+---
+
+## Future Improvements
+- Extract additional features (e.g., titles, cabin deck)  
+- Perform hyperparameter tuning with cross-validation  
+- Use ensemble methods (stacking/blending)  
+- Improve interpretability using feature importance tools  
+
+---
+
+##  Tools & Libraries
+- Python  
+- Pandas, NumPy  
+- Scikit-learn  
+- Matplotlib / Seaborn  
