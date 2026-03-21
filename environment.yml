@@ -2,7 +2,7 @@ name: ECON_481_Project (1)
 channels:
   - conda-forge
   - defaults
-  dependencies:
+dependencies:
   - python=3.11
   - numpy
   - pandas
