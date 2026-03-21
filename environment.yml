@@ -1,4 +1,4 @@
-name: projects-student-template
+name: ECON_481_Project (1)
 channels:
   - conda-forge
   - defaults
