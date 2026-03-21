@@ -2,16 +2,16 @@ name: ECON_481_Project (1)
 channels:
   - conda-forge
   - defaults
-dependencies:
-  # Core scientific packages (pinned to major.minor)
-  - python
+  dependencies:
+  - python=3.11
   - numpy
   - pandas
   - scikit-learn
   - matplotlib
   - seaborn
-  - tensorflow
-  # Development tools
   - jupyterlab
   - ipykernel
   - nbconvert
+  - pip
+  - pip:
+      - tensorflownbconvert
